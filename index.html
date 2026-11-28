@@ -34,13 +34,16 @@
 
 <div class="page wrap">
 
-  <aside class="intro">
-    <div class="intro-main">
+  <section class="hero">
+    <div class="intro">
+      <p class="motto" data-slot="motto">"Make the thing you wish existed." - <span class="serif">Josephine Rigali</span></p>
+
       <span class="pill" data-slot="status"><span class="dot green"></span>Booking Q1</span>
 
-      <h2 class="lede"><span>Brand, Motion</span><span class="mute"> &amp; </span><span>Product</span><br><span class="mute">for Startups.</span></h2>
-
-      <p class="bio" data-slot="bio">Hi, I am Josephine Rigali. I design brands, logos, type and motion for startups, and run the Oblique studio in Los Angeles.</p>
+      <div class="intro-text">
+        <h2 class="lede"><span>Brand, Motion</span><span class="mute"> &amp; </span><span>Product</span><br><span class="mute">for Startups.</span></h2>
+        <p class="bio" data-slot="bio">Hi, I am Josephine Rigali. I design brands, logos, type and motion for startups, and run the Oblique studio in Los Angeles.</p>
+      </div>
 
       <div class="ctas">
         <a class="btn btn-blue wide" href="mailto:hello@josephinerigali.com?subject=Project">
@@ -50,33 +53,20 @@
         </a>
         <button class="btn btn-ring" data-open="card"><span class="ring-inner"><svg class="card-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><circle cx="5.5" cy="7" r="1.3"/><path d="M3.5 11c.6-1.3 3.4-1.3 4 0M9.5 6.5h3M9.5 9h3"/></svg>View my Card</span></button>
       </div>
-
-      <figure class="quote" data-slot="testimonials">
-        <blockquote id="q-text"></blockquote>
-        <figcaption>
-          <span class="q-logo" id="q-logo"></span>
-          <span class="q-who"><span id="q-name"></span><span class="mute" id="q-role"></span></span>
-          <span class="q-nav">
-            <button aria-label="Previous quote" data-q="-1"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
-            <button aria-label="Next quote" data-q="1"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-          </span>
-        </figcaption>
-      </figure>
     </div>
 
-    <footer class="intro-foot">
-      <p class="motto" data-slot="motto">"Make the thing you wish existed." <span class="serif">Josephine</span></p>
-      <p><span class="mute">Email:</span> <a href="mailto:hello@josephinerigali.com" data-slot="email">hello@josephinerigali.com</a></p>
-      <p class="mute">Connect with me on:</p>
-      <p class="socials" data-slot="socials">
-        <a href="#" aria-label="LinkedIn">LinkedIn</a>
-        <a href="#" aria-label="Instagram">Instagram</a>
-        <a href="#" aria-label="X">X</a>
-        <a href="https://oblique.so">Oblique</a>
-      </p>
-      <p class="copy">© 2026 Josephine Rigali. All rights reserved.</p>
-    </footer>
-  </aside>
+    <figure class="quote" data-slot="testimonials">
+      <blockquote id="q-text"></blockquote>
+      <figcaption>
+        <span class="q-logo" id="q-logo"></span>
+        <span class="q-who"><span id="q-name"></span><span class="mute" id="q-role"></span></span>
+        <span class="q-nav">
+          <button aria-label="Previous quote" data-q="-1"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+          <button aria-label="Next quote" data-q="1"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        </span>
+      </figcaption>
+    </figure>
+  </section>
 
   <main class="content">
     <div class="tabbar">
@@ -88,13 +78,13 @@
         <button role="tab" class="tab" data-tab="faqs">FAQs<sup>5</sup></button>
       </div>
       <div class="views" title="Switch your view: rows or columns">
-        <button class="view on" data-view="rows" aria-label="Rows"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="4" rx="1"/><rect x="2" y="9" width="12" height="4" rx="1"/></svg></button>
-        <button class="view" data-view="cols" aria-label="Columns"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></button>
+        <button class="view" data-view="rows" aria-label="Rows"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="4" rx="1"/><rect x="2" y="9" width="12" height="4" rx="1"/></svg></button>
+        <button class="view on" data-view="cols" aria-label="Columns"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></button>
       </div>
     </div>
 
     <!-- WORK -->
-    <section class="panel on grid rows" data-panel="work">
+    <section class="panel on grid cols" data-panel="work">
       <article class="item">
         <div class="media"><video muted loop playsinline preload="none" poster="media/robin-sizzle.jpg" src="media/robin-sizzle.mp4"></video></div>
         <div class="meta"><span class="mute">P1</span><span class="tag">New Project</span><span>Brand &amp; Launch Film - </span><span class="mute">[Oct 2026]</span></div>
@@ -121,7 +111,7 @@
     </section>
 
     <!-- PLAYGROUND -->
-    <section class="panel grid rows" data-panel="play">
+    <section class="panel grid cols" data-panel="play">
       <article class="item"><div class="media"><video muted loop playsinline preload="none" poster="media/oblique-type-cube.jpg" src="media/oblique-type-cube.mp4"></video></div>
         <div class="meta"><span class="mute">01</span><span>Motion - </span><span class="mute">Oblique type cube</span></div></article>
       <article class="item"><div class="media"><video muted loop playsinline preload="none" poster="media/oblique-logo-loop.jpg" src="media/oblique-logo-loop.mp4"></video></div>
