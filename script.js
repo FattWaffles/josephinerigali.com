@@ -9,8 +9,52 @@ const QUOTES = [
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+// splash: kraig.design's preloader timing. Waits for fonts and the media on the first screen,
+// shows at least 900ms, gives up after 8s, eases the count toward the real progress, then fades out in 600ms.
+(() => {
+  const pl = $('[data-preloader]');
+  if (!pl) return;
+  const fill = $('.pl-fill', pl), bar = $('.pl-bar', pl), num = $('.pl-num', pl);
+  const MIN = 900, MAX = 8000, FADE = 600, t0 = performance.now();
+  let target = 0, shown = 0, ready = false, leaving = false;
+  const finish = () => { if (ready) return; ready = true; target = 1; };
+  const onScreen = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0; };
+  const loaded = el => el instanceof HTMLImageElement
+    ? (el.complete ? Promise.resolve() : new Promise(r => { el.addEventListener('load', r, { once: true }); el.addEventListener('error', r, { once: true }); }))
+    : (el.readyState >= 2 ? Promise.resolve() : new Promise(r => { el.addEventListener('loadeddata', r, { once: true }); el.addEventListener('error', r, { once: true }); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const media = $$('img, video').filter(el => !el.closest('[data-preloader]') && onScreen(el));
+    const jobs = [document.fonts ? document.fonts.ready : Promise.resolve(), ...media.map(loaded)];
+    let done = 0;
+    const tick = () => { done += 1; target = Math.max(target, done / jobs.length * 0.9); };
+    jobs.forEach(j => j.then(tick, tick));
+    Promise.all(jobs).then(() => setTimeout(finish, Math.max(0, MIN - (performance.now() - t0))));
+    setTimeout(finish, MAX);
+  }));
+  const frame = () => {
+    const goal = target * 100;
+    shown = Math.min(goal, shown + Math.max(0.6, (goal - shown) * 0.12));
+    const n = Math.round(shown);
+    // the slanted script spills past its box, so the mask reaches beyond it on every side
+    fill.style.clipPath = `inset(-40% ${(100 - shown) * 1.2 - 10}% -40% -10%)`;
+    bar.style.transform = `scaleX(${shown / 100})`;
+    num.textContent = String(n).padStart(2, '0') + '%';
+    pl.setAttribute('aria-valuenow', n);
+    if (ready && shown >= 100 && !leaving) {
+      leaving = true;
+      pl.classList.add('done');
+      document.documentElement.classList.remove('is-loading');
+      setTimeout(() => pl.remove(), FADE);
+      return;
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+
 // tabs
 $$('.tab').forEach(t => t.addEventListener('click', () => {
+  closeAll(); pill.hide();
   $$('.tab').forEach(x => x.classList.toggle('on', x === t));
   $$('.panel').forEach(p => p.classList.toggle('on', p.dataset.panel === t.dataset.tab));
   const isGrid = ['work', 'play'].includes(t.dataset.tab);
@@ -25,6 +69,7 @@ $$('.tab').forEach(t => t.addEventListener('click', () => {
 $$('.view').forEach(v => v.addEventListener('click', () => {
   $$('.view').forEach(x => x.classList.toggle('on', x === v));
   $$('.grid').forEach(g => { g.classList.toggle('rows', v.dataset.view === 'rows'); g.classList.toggle('cols', v.dataset.view === 'cols'); });
+  closeAll(); setFrames();
 }));
 
 // quotes
@@ -54,3 +99,104 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
 }), { rootMargin: '200px 0px' });
 function watchVideos() { $$('.panel.on video').forEach(v => io.observe(v)); }
 watchVideos();
+
+// Open a project in place, as on kraig.design. In columns view a tile with a gallery is a button:
+// a View / Close label follows the mouse, a click spans the tile across both columns while the
+// other tiles glide to their new places (GSAP Flip, 0.9s power3.inOut), the gallery rises in
+// (0.7s, 0.06s apart, after 0.3s) and the page scrolls to the project. One project open at a time.
+const work = $('[data-panel="work"]');
+const hasFlip = window.gsap && window.Flip;
+if (hasFlip) gsap.registerPlugin(Flip);
+const isCols = () => work.classList.contains('cols');
+const frames = () => $$(':scope > .item', work).filter(i => $('.gallery', i)).map(i => $(':scope > .media', i));
+
+function setFrames() {
+  frames().forEach(f => {
+    const open = f.parentElement.classList.contains('open');
+    if (isCols()) {
+      f.setAttribute('data-view-frame', ''); f.setAttribute('role', 'button'); f.tabIndex = 0;
+      f.setAttribute('aria-expanded', open); f.setAttribute('aria-label', open ? 'Close project' : 'View project');
+    } else {
+      ['data-view-frame', 'role', 'tabindex', 'aria-expanded', 'aria-label'].forEach(a => f.removeAttribute(a));
+    }
+  });
+}
+function closeAll() { $$('.item.open', work).forEach(i => i.classList.remove('open')); setFrames(); }
+
+const pill = (() => {
+  const el = document.createElement('div');
+  el.className = 'view-pill'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<span>View</span>';
+  document.body.appendChild(el);
+  const span = $('span', el);
+  let mx, my, shown = false;
+  if (window.gsap) { mx = gsap.quickTo(el, 'x', { duration: .35, ease: 'power3.out' }); my = gsap.quickTo(el, 'y', { duration: .35, ease: 'power3.out' }); }
+  return {
+    move(x, y, text) {
+      if (!shown && window.gsap) gsap.set(el, { x, y });
+      if (mx) { mx(x); my(y); } else el.style.transform = `translate(${x}px,${y}px)`;
+      span.textContent = text; el.classList.add('on'); shown = true;
+    },
+    text(t) { span.textContent = t; },
+    hide() { el.classList.remove('on'); shown = false; },
+  };
+})();
+
+function scrollToY(y, ms = 900) {
+  const from = scrollY, d = y - from, t0 = performance.now();
+  if (Math.abs(d) < 2) return;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+    window.scrollTo({ top: from + d * e, behavior: 'instant' });
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function toggle(item) {
+  const items = $$(':scope > .item', work);
+  const opening = !item.classList.contains('open');
+  const state = hasFlip ? Flip.getState(items) : null;
+  const h = work.offsetHeight;
+  items.forEach(i => i.classList.toggle('open', i === item && opening));
+  setFrames();
+  // measure the new place before Flip moves the tiles back to their old spots to animate from
+  const bar = $('.tabbar');
+  const top = item.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(bar).top) - bar.offsetHeight - 16;
+  if (hasFlip) {
+    work.style.height = Math.max(h, work.offsetHeight) + 'px';
+    items.forEach(i => (i.style.overflow = 'hidden'));
+    Flip.from(state, {
+      targets: items, duration: .9, ease: 'power3.inOut', absolute: true,
+      onComplete: () => { work.style.height = ''; items.forEach(i => (i.style.overflow = '')); },
+    });
+    if (opening) gsap.from($$('.gallery > *', item), { opacity: 0, y: 32, duration: .7, ease: 'power2.out', stagger: .06, delay: .3 });
+  }
+  if (opening || top < scrollY) scrollToY(top);
+}
+
+let pointer = null;
+const updatePill = (x, y, target) => {
+  const f = target && target.closest && target.closest('[data-view-frame]');
+  if (!f) return pill.hide();
+  pill.move(x, y, f.getAttribute('aria-expanded') === 'true' ? 'Close' : 'View');
+};
+work.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  pointer = { x: e.clientX, y: e.clientY };
+  updatePill(e.clientX, e.clientY, e.target);
+});
+work.addEventListener('pointerleave', () => { pointer = null; pill.hide(); });
+// scrolling moves the page under a still mouse, so check again what is under it
+addEventListener('scroll', () => { if (pointer) updatePill(pointer.x, pointer.y, document.elementFromPoint(pointer.x, pointer.y)); }, { passive: true });
+work.addEventListener('click', e => {
+  const f = e.target.closest('[data-view-frame]');
+  if (!f) return;
+  pill.text(f.getAttribute('aria-expanded') === 'true' ? 'View' : 'Close');
+  toggle(f.parentElement);
+});
+work.addEventListener('keydown', e => {
+  const f = e.target.closest('[data-view-frame]');
+  if (!f || (e.key !== 'Enter' && e.key !== ' ')) return;
+  e.preventDefault(); toggle(f.parentElement);
+});
+setFrames();
