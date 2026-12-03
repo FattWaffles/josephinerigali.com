@@ -92,9 +92,6 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
 .item{display:flex;flex-direction:column;gap:16px}
 .media{background:var(--card);border-radius:12px;overflow:hidden;aspect-ratio:16/9;position:relative}
 .media video,.media img{width:100%;height:100%;object-fit:cover;display:block}
-a.media{display:block}
-a.media video,a.media img{transition:transform .5s ease}
-a.media:hover video,a.media:hover img{transform:scale(1.02)}
 .media.img img{object-fit:contain;background:#fff}
 .media.soon{display:grid;place-items:center;background:linear-gradient(135deg,#ededed,#fafafa)}
 .media.soon span{font-family:var(--serif);font-size:56px;color:#cfcfcf}
