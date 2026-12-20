@@ -16,7 +16,8 @@
 <!-- Splash: the signature fills in while the first screen loads, then fades up and away (kraig.design preloader pattern) -->
 <div class="preloader" data-preloader role="progressbar" aria-label="Loading Josephine Rigali" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
   <div class="pl-inner">
-    <div class="pl-mark" aria-hidden="true"><span class="sig pl-ghost">Josephine</span><span class="sig pl-fill">Josephine</span></div>
+    <!-- The Oblique opening (2026-12-18): the first 4.8 s of the studio reel, the logo building, plays once while the page loads. -->
+    <div class="pl-mark" aria-hidden="true"><video class="pl-video" src="media/reel/oblique-opening.mp4" muted playsinline autoplay preload="auto" disablepictureinpicture tabindex="-1"></video></div>
     <div class="pl-meter"><div class="pl-track"><div class="pl-bar"></div></div><span class="pl-num">00%</span></div>
   </div>
 </div>
@@ -75,6 +76,11 @@
         </span>
       </figcaption>
     </figure>
+  </section>
+
+  <!-- Hero reel (2026-12-18): the Oblique studio reel, the same cut as the oblique.so hero. Opens on the logo build, then Cengage, Pureology, ProfitMind, FoodKick and robin*. Plays muted while on screen; click to restart. -->
+  <section class="reel" aria-label="Studio reel">
+    <div class="media reel-media"><video class="reel-video" muted loop playsinline autoplay preload="auto" disablepictureinpicture poster="media/reel/oblique-reel-poster.jpg"><source src="media/reel/oblique-reel.mp4" type="video/mp4" media="(min-width: 720px)"><source src="media/reel/oblique-reel-720.mp4" type="video/mp4"></video></div>
   </section>
 
   <main class="content">
