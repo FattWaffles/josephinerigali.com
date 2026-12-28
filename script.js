@@ -263,7 +263,7 @@ $$('.op-col a, .op-col button, .content-foot a').forEach(el => {
     const tab = item ? 'work' : $$('.tab').map(t => t.dataset.tab).find(t => t === id && t !== 'work');
     if (!tab) return false;
     $('.tab[data-tab="' + tab + '"]').click();
-    if (item && isCols()) { toggle(item); return true; }
+    if (item && isCols() && $('.gallery', item)) { toggle(item); return true; }
     const bar = $('.tabbar'), to = item || bar.parentElement;
     scrollToY(to.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(bar).top) - (item ? bar.offsetHeight + 16 : 0));
     return true;
