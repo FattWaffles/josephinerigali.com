@@ -220,3 +220,50 @@ work.addEventListener('keydown', e => {
   e.preventDefault(); toggle(f.parentElement);
 });
 setFrames();
+
+// Opener (2026-12-27): "Josie" blurs and shrinks as the page slides over it, the page's own header
+// drops in once the opener is covered, and the mouse leaves a trail of work across the first screen.
+(() => {
+  const opener = $('.opener');
+  if (!opener) return;
+  const stage = $('.op-stage'), name = $('.op-name'), trail = $('.op-trail'), top = $('.top');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const h = opener.offsetHeight, p = Math.min(1, Math.max(0, scrollY / h));
+    stage.classList.toggle('off', p >= 1);
+    top.classList.toggle('show', scrollY >= h - 2);
+    if (still) return;
+    name.style.filter = p > 0 ? `blur(${(15 * p).toFixed(2)}px)` : '';
+    name.style.transform = p > 0 ? `scale(${(1 - 0.3 * p).toFixed(4)})` : '';
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+
+  if (still || !matchMedia('(hover: hover)').matches) return;
+  const files = ['01-saloncentric-july', '02-slopdate-hearts', '03-foodkick-apple', '04-profitmind-mark', '05-brewdr-strawberry',
+    '06-robin-egg', '07-saloncentric-texts', '08-slopdate-bubble', '09-profitmind-billboard', '10-saloncentric-october'].map(f => `media/hero/${f}.webp`);
+  files.forEach(f => { new Image().src = f; });
+  const STEP = 90, HOLD = 500; // px of mouse travel between pictures, ms each one stays
+  let n = 0, last = null;
+  const drop = (x, y) => {
+    const img = new Image();
+    img.src = files[n++ % files.length]; img.alt = '';
+    trail.appendChild(img);
+    const at = `translate(${x}px,${y}px) translate(-50%,-50%)`, easing = 'cubic-bezier(.22,1,.36,1)';
+    img.animate([{ opacity: 0, transform: `${at} scale(.6) rotateX(40deg)` }, { opacity: 1, transform: `${at} scale(1) rotateX(0deg)` }], { duration: 450, easing, fill: 'both' });
+    setTimeout(() => {
+      img.animate([{ opacity: 1, transform: `${at} scale(1)` }, { opacity: 0, transform: `${at} translateY(24px) scale(.8)` }], { duration: 450, easing: 'ease-in', fill: 'forwards' })
+        .finished.then(() => img.remove(), () => img.remove());
+    }, HOLD);
+  };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || document.documentElement.classList.contains('is-loading') || !stage.contains(e.target)) { last = null; return; }
+    if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) < STEP) return;
+    if (last) drop(e.clientX, e.clientY);
+    last = { x: e.clientX, y: e.clientY };
+  }, { passive: true });
+})();

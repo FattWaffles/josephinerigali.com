@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js','is-loading')</script>
 </head>
@@ -21,6 +23,29 @@
     <div class="pl-meter"><div class="pl-track"><div class="pl-bar"></div></div><span class="pl-num">00%</span></div>
   </div>
 </div>
+
+<!-- Opener (2026-12-27): full-screen "Josie", edge to edge, after jamiederooij.com. The page slides up over it; moving the mouse leaves a trail of work (media/hero/). -->
+<section class="opener" id="top" aria-label="Josie">
+  <div class="op-stage">
+    <div class="op-bar">
+      <div class="op-col">
+        <a href="#top">Josephine Rigali</a>
+        <nav aria-label="Main"><a href="#work">Work</a><button data-open="about">About</button></nav>
+      </div>
+      <div class="op-col">
+        <h2>Services</h2>
+        <ul><li>Brand identity</li><li>Motion</li><li>Email design</li><li>Campaign graphics</li><li>Websites</li><li>Digital products</li></ul>
+      </div>
+      <div class="op-col">
+        <h2>Elsewhere</h2>
+        <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/josephinerigali/" target="_blank" rel="noopener">LinkedIn</a><a href="https://oblique.so" target="_blank" rel="noopener">Oblique</a></nav>
+      </div>
+      <a class="op-cta" href="mailto:hello@josephinerigali.com?subject=Project"><span><span>Book a Call</span><span aria-hidden="true">Book a Call</span></span></a>
+    </div>
+    <h1 class="op-name"><span>Josie</span></h1>
+    <div class="op-trail" aria-hidden="true"></div>
+  </div>
+</section>
 
 <header class="top">
   <a class="notice" href="#book" data-slot="notice">
@@ -83,7 +108,7 @@
     <div class="media reel-media"><video class="reel-video" muted loop playsinline autoplay preload="auto" disablepictureinpicture poster="media/reel/oblique-reel-poster.jpg"><source src="media/reel/oblique-reel.mp4" type="video/mp4" media="(min-width: 720px)"><source src="media/reel/oblique-reel-720.mp4" type="video/mp4"></video></div>
   </section>
 
-  <main class="content">
+  <main class="content" id="work">
     <div class="tabbar">
       <div class="tabs" role="tablist">
         <button role="tab" class="tab on" data-tab="work">Work<sup>10</sup></button>
