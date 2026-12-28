@@ -164,6 +164,7 @@ const pill = (() => {
 function scrollToY(y, ms = 900) {
   const from = scrollY, d = y - from, t0 = performance.now();
   if (Math.abs(d) < 2) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return window.scrollTo({ top: y, behavior: 'instant' });
   const step = now => {
     const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
     window.scrollTo({ top: from + d * e, behavior: 'instant' });
@@ -242,4 +243,34 @@ setFrames();
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   update();
+})();
+
+// Link underline (2026-12-27): remember which side the pointer came in or went out by; styles.css draws the line.
+$$('.op-col a, .op-col button, .content-foot a').forEach(el => {
+  const side = e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--from', e.clientX < r.left + r.width / 2 ? 'left' : 'right');
+  };
+  el.addEventListener('pointerenter', side);
+  el.addEventListener('pointerleave', side);
+});
+
+// Links into the page (2026-12-27): the opener's words lead to a tab (#services, #play) or open a project
+// in place (#saloncentric and the rest). Also runs on load, so those addresses can be shared.
+(() => {
+  const go = id => {
+    const item = id && work.querySelector(':scope > .item[id="' + CSS.escape(id) + '"]');
+    const tab = item ? 'work' : $$('.tab').map(t => t.dataset.tab).find(t => t === id && t !== 'work');
+    if (!tab) return false;
+    $('.tab[data-tab="' + tab + '"]').click();
+    if (item && isCols()) { toggle(item); return true; }
+    const bar = $('.tabbar'), to = item || bar.parentElement;
+    scrollToY(to.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(bar).top) - (item ? bar.offsetHeight + 16 : 0));
+    return true;
+  };
+  $$('.op-col a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (go(a.hash.slice(1))) { e.preventDefault(); history.replaceState(null, '', a.hash); }
+  }));
+  go(decodeURIComponent(location.hash.slice(1)));
 })();

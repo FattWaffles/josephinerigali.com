@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261227b">
+<link rel="stylesheet" href="styles.css?v=20261227i">
 <script>document.documentElement.classList.add('js','is-loading')</script>
 </head>
 <body>
@@ -29,20 +29,21 @@
   <div class="op-stage">
     <div class="op-bar">
       <div class="op-col">
-        <a href="#top">Josephine Rigali</a>
+        <a href="#intro">Josephine Rigali</a>
         <nav aria-label="Main"><a href="#work">Work</a><button data-open="about">About</button></nav>
       </div>
       <div class="op-col">
-        <h2>Services</h2>
-        <ul><li>Brand identity</li><li>Motion</li><li>Email design</li><li>Campaign graphics</li><li>Websites</li><li>Digital products</li></ul>
+        <h2><a href="#services">Services</a></h2>
+        <!-- Each service opens the project that shows it best (script.js, "Links into the page"). -->
+        <ul><li><a href="#profitmind">Brand identity</a></li><li><a href="#play">Motion</a></li><li><a href="#saloncentric">Email design</a></li><li><a href="#foodkick">Campaign graphics</a></li><li><a href="#brew-dr">Websites</a></li><li><a href="#robin">Digital products</a></li></ul>
       </div>
       <div class="op-col">
-        <h2>Elsewhere</h2>
+        <h2><a href="#contact">Elsewhere</a></h2>
         <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/josephinerigali/" target="_blank" rel="noopener">LinkedIn</a><a href="https://oblique.so" target="_blank" rel="noopener">Oblique</a></nav>
       </div>
       <a class="op-cta" href="mailto:hello@josephinerigali.com?subject=Project"><span><span>Book a Call</span><span aria-hidden="true">Book a Call</span></span></a>
     </div>
-    <h1 class="op-name"><span>Josie</span></h1>
+    <h1 class="op-name"><span><a href="#work" aria-label="Josie"><i>J</i><i>o</i><i>s</i><i>i</i><i>e</i></a></span></h1>
   </div>
 </section>
 
@@ -66,7 +67,7 @@
   </div>
 </header>
 
-<div class="page wrap">
+<div class="page wrap" id="intro">
 
   <section class="hero">
     <div class="intro">
@@ -124,7 +125,7 @@
 
     <!-- WORK: the oblique.so/work projects and files, in Josie's order (2026-12-03): SalonCentric, Neutrogena, FoodKick (FreshDirect), Brew Dr., ProfitMind, robin*, then the rest. Files in media/work/ are copies of the oblique.so files. Like kraig.design, tiles do not link out: each one explains the project in place, written from the oblique.so case study. In columns view, clicking a tile with a .gallery opens it across both columns (script.js); in rows view every gallery shows. Gallery files are the oblique.so case study images, in case study order. -->
     <section class="panel on grid cols" data-panel="work">
-      <article class="item">
+      <article class="item" id="saloncentric">
         <div class="media"><video muted loop playsinline preload="none" poster="media/work/saloncentric/01-new-arrivals-headers-film-poster.webp" src="media/work/saloncentric/01-new-arrivals-headers-film.mp4"></video></div>
         <div class="gallery">
           <div class="media"><img loading="lazy" decoding="async" src="media/work/saloncentric/02-original-email-pain-points-vs-redesign.webp" alt="SalonCentric, original email pain points vs redesign" style="object-position:top"></div>
@@ -155,7 +156,7 @@
         <p class="desc"><b>Neutrogena</b><span class="mute"> needed one consistent visual and functional language across its North American e-commerce sites. As Art Director and E-commerce Creative Lead at Kenvue, I led the </span>brand refresh and an accessible design system<span class="mute">, with a WCAG 2.1 AA color audit and a </span>184-page developer spec<span class="mute">.</span></p>
       </article>
 
-      <article class="item">
+      <article class="item" id="foodkick">
         <div class="media"><video muted loop playsinline preload="none" poster="media/work/foodkick/09-foodkick-3d-bus-film-poster.webp" src="media/work/foodkick/09-foodkick-3d-bus-film.mp4"></video></div>
         <div class="gallery">
           <div class="media"><img loading="lazy" decoding="async" src="media/work/foodkick/06-citrus-taste-spectrum.webp" alt="FoodKick, citrus taste spectrum"></div>
@@ -169,7 +170,7 @@
         <p class="desc"><b>FoodKick</b><span class="mute"> was FreshDirect's same-day grocery and drinks delivery in New York, launching neighborhood by neighborhood from 2016. As a graphic designer at FreshDirect, I made its </span>email, social, zip code launch banners, infographics and bus wraps<span class="mute">, all built to feel quick and local.</span></p>
       </article>
 
-      <article class="item">
+      <article class="item" id="brew-dr">
         <div class="media"><img loading="lazy" src="media/work/brewdr/01-strawberry-fields-hero.jpg" alt="Brew Dr. Strawberry Fields flavor page hero"></div>
         <div class="gallery">
           <div class="media"><img loading="lazy" decoding="async" src="media/work/brewdr/03-flavor-page-desktop.webp" alt="Brew Dr., flavor page desktop" style="object-position:top"></div>
@@ -183,7 +184,7 @@
         <p class="desc"><b>Brew Dr.</b><span class="mute"> Kombucha refreshed its brand in early 2023 with a teal wordmark, illustrated fruit landscapes and Otis the sloth. I designed the </span>responsive flavor pages<span class="mute"> for the refresh, with </span>illustrated heroes and a flavor profile<span class="mute"> that rates every flavor as fruity, spicy, floral and herbal.</span></p>
       </article>
 
-      <article class="item">
+      <article class="item" id="profitmind">
         <div class="media"><video muted loop playsinline preload="none" poster="media/work/profitmind/video-01-key-visual-final-poster.webp"><source src="media/work/profitmind/video-01-key-visual-final.mp4" type="video/mp4" media="(min-width: 720px)"><source src="media/work/profitmind/video-01-key-visual-final-720.mp4" type="video/mp4"></video></div>
         <div class="gallery">
           <div class="media"><img loading="lazy" decoding="async" src="media/work/profitmind/03-brain-golden-construction.webp" alt="ProfitMind, brain golden construction"></div>
@@ -198,7 +199,7 @@
         <p class="desc"><b>ProfitMind</b><span class="mute"> is an AI-powered retail intelligence platform that uses AI agents to find and rank commercial opportunities across pricing, merchandising and inventory. I worked with the team as a UX researcher from December 2025, and at Oblique rebuilt the </span>brain mark through eight iterations<span class="mute">, with a </span>key visual film<span class="mute"> and the </span>product setup flow<span class="mute">.</span></p>
       </article>
 
-      <article class="item">
+      <article class="item" id="robin">
         <div class="media"><video muted loop playsinline preload="none" poster="media/work/robin/10-robin-sizzle-v4-poster.webp"><source src="media/work/robin/10-robin-sizzle-v4.mp4" type="video/mp4" media="(min-width: 720px)"><source src="media/work/robin/10-robin-sizzle-v4-540.mp4" type="video/mp4"></video></div>
         <div class="gallery">
           <div class="media"><img loading="lazy" decoding="async" src="media/work/robin/01-hero-robin-v5-perps-and-friends-screens.webp" alt="robin*, perps and friends screens"></div>
@@ -326,10 +327,10 @@
       <details class="faq"><summary>How do we start?</summary><p>Book a call. If the fit is right, you get a proposal within a few days.</p></details>
     </section>
 
-    <footer class="content-foot">
+    <footer class="content-foot" id="contact">
       <p><span class="mute">Email:</span> <a href="mailto:hello@josephinerigali.com">hello@josephinerigali.com</a></p>
       <p class="mute">Connect with me on:</p>
-      <p class="socials"><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">X</a><a href="https://oblique.so">Oblique</a></p>
+      <p class="socials"><a href="https://www.linkedin.com/in/josephinerigali/" target="_blank" rel="noopener">LinkedIn</a><a href="#">Instagram</a><a href="#">X</a><a href="https://oblique.so">Oblique</a></p>
       <p class="copy">© 2026 Josephine Rigali. All rights reserved.</p>
     </footer>
   </main>
@@ -352,6 +353,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
-<script src="script.js?v=20261227b"></script>
+<script src="script.js?v=20261227i"></script>
 </body>
 </html>

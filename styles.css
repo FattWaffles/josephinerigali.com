@@ -218,24 +218,35 @@ html.is-loading{overflow:hidden}
 .reel.in,html:not(.js) .reel{opacity:1;transform:none}
 
 /* Opener (2026-12-27): full-screen dark hero with "Josie" edge to edge, after jamiederooij.com, written fresh.
-   The stage is fixed and the page slides over it. --fit is 1 / the ink width of "Josie" in Switzer Medium (em),
+   The stage is fixed and the page slides over it. "Josie" is Helvetica Bold where the device has it (Apple), else Switzer Bold scaled to the same width. --fit is 1 / the ink width of "Josie" in that face (em),
    --lsb is the empty space left of the J, so the letters touch both gutters at every width without any script. */
-.opener{--gut:clamp(16px,2.9vw,50px);--edge:clamp(16px,2.5vw,43px);--fit:.4195;--lsb:.029em;--glide:cubic-bezier(.22,1,.36,1);height:100vh;height:100svh}
+@font-face{font-family:"Josie Helvetica";font-weight:700;src:local("Helvetica-Bold"),local("Helvetica Bold")}
+@font-face{font-family:"Josie Switzer";font-weight:700;font-display:swap;size-adjust:100.7%;src:url(https://cdn.fontshare.com/wf/HBNTRIISA5MEXGL5WPYI7CV2HIWTDV3Q/YDPDINVT673XLXNSTMLG4JNCZZMVVNPN/Y7SCNZJOT2MW5ADSGOFLDGH4TNL4JCQY.woff2) format("woff2")}
+.opener{--gut:clamp(16px,2.9vw,50px);--edge:clamp(16px,2.5vw,43px);--fit:.4034;--lsb:.0075em;--glide:cubic-bezier(.22,1,.36,1);height:100vh;height:100svh}
 .op-stage{position:fixed;inset:0 0 auto;height:100vh;height:100svh;z-index:1;container-type:inline-size;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:var(--edge) var(--gut);background:var(--ink);color:var(--page);font:500 clamp(15px,1.1333vw,22px)/1 "Switzer","Helvetica Neue",Helvetica,Arial,sans-serif}
 .op-stage.off{visibility:hidden}
 .op-bar{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.16vw,20px);align-items:start}
 .op-col{display:flex;flex-direction:column;align-items:flex-start;gap:1.7em}
 .op-col h2{font:inherit}
-.op-col nav,.op-col ul{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:.35em}
-.op-col a,.op-col button{line-height:1;transition:opacity .2s}
-.op-col a:hover,.op-col button:hover{opacity:.6}
+.op-col nav,.op-col ul{list-style:none;display:flex;flex-direction:column;align-items:flex-start}
+.op-col a,.op-col button{display:block;line-height:1;padding:.175em 0;margin:0}
+.op-col>a,.op-col h2 a,.op-col nav,.op-col ul{margin:-.175em 0}
 .op-stage :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .op-cta{justify-self:end;margin-top:-.56em;padding:.5em .667em;background:var(--page);color:var(--ink);white-space:nowrap}
 .op-cta>span{display:block;height:1.21em;line-height:1.21;overflow:hidden}
 .op-cta>span>span{display:block;transition:transform .5s var(--glide)}
 .op-cta:hover>span>span{transform:translateY(-100%)}
-.op-name{position:relative;z-index:1;font-weight:500;font-size:calc(100cqw*var(--fit));line-height:.72;text-box:trim-both cap alphabetic;margin-left:calc(var(--lsb)*-1);white-space:nowrap;user-select:none;pointer-events:none;will-change:transform,filter}
+.op-name{position:relative;z-index:1;font-family:"Josie Helvetica","Josie Switzer",Helvetica,Arial,sans-serif;font-weight:700;font-size:calc(100cqw*var(--fit));line-height:.72;text-box:trim-both cap alphabetic;margin-left:calc(var(--lsb)*-1);white-space:nowrap;user-select:none;pointer-events:none;will-change:transform,filter}
 .op-name>span{display:inline-block}
+.op-name a{display:block;pointer-events:auto}
+/* Extra bold: a .03em outline in the same colour thickens Helvetica Bold. Optical spacing: each gap is set by the
+   open space between the two shapes, so round against round (os) sits closer than round against straight (si, ie). */
+.op-name{-webkit-text-stroke:.03em currentColor;font-kerning:none;margin-bottom:.015em}
+.op-name i{font-style:normal}
+.op-name i:nth-child(2){margin-left:-.0245em}
+.op-name i:nth-child(3){margin-left:-.0085em}
+.op-name i:nth-child(4){margin-left:-.0192em}
+.op-name i:nth-child(5){margin-left:-.0048em}
 /* arrives once the splash lifts */
 .is-loading .op-bar>*,.is-loading .op-name>span{opacity:0}
 html:not(.is-loading) .op-bar>*{animation:op-in .6s ease-out both}
@@ -254,4 +265,18 @@ html:not(.is-loading) .op-name>span{animation:op-rise 1.4s cubic-bezier(.16,1,.3
 @media (max-width:809px){.op-bar{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.op-bar>:nth-child(2){order:3}.op-bar>:nth-child(3){order:4}}
 @media (max-width:640px){.content{scroll-margin-top:136px}}
 /* wide, short windows: services in two columns so the list stays clear of the name */
-@media (min-width:810px) and (min-aspect-ratio:19/10){.op-col ul{display:grid;grid-template-columns:auto auto;gap:.35em 1.4em}}
+@media (min-width:810px) and (min-aspect-ratio:19/10){.op-col ul{display:grid;grid-template-columns:auto auto;gap:0 1.4em}}
+
+
+/* Link underline (2026-12-27): draws in from the side the pointer enters and leaves by the side it exits.
+   script.js sets --from on pointerenter and pointerleave. Mouse only, off under reduced motion. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .op-col a,.op-col button,.content-foot a{position:relative}
+  .content-foot a{display:inline-block}
+  .op-col a::after,.op-col button::after,.content-foot a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.4px;background:currentColor;transform:scaleX(0);transform-origin:var(--from,left) center;transition:transform .32s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .content-foot a::after{bottom:-1px}
+  .op-col a:hover::after,.op-col button:hover::after,.content-foot a:hover::after,
+  .op-col a:focus-visible::after,.op-col button:focus-visible::after,.content-foot a:focus-visible::after{transform:scaleX(1)}
+  .socials a:hover{border-color:#d6d6d6}
+}
+@media (prefers-reduced-motion:reduce){.op-col a:hover,.op-col button:hover{opacity:.6}}
