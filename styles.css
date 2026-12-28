@@ -193,8 +193,8 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
    --lsb is the empty space left of the J, so the letters touch both gutters at every width without any script. */
 @font-face{font-family:"Josie Helvetica";font-weight:700;src:local("Helvetica-Bold"),local("Helvetica Bold")}
 @font-face{font-family:"Josie Switzer";font-weight:700;font-display:swap;size-adjust:100.7%;src:url(https://cdn.fontshare.com/wf/HBNTRIISA5MEXGL5WPYI7CV2HIWTDV3Q/YDPDINVT673XLXNSTMLG4JNCZZMVVNPN/Y7SCNZJOT2MW5ADSGOFLDGH4TNL4JCQY.woff2) format("woff2")}
-.opener{--gut:clamp(16px,2.9vw,50px);--edge:clamp(16px,2.5vw,43px);--fit:.4034;--lsb:.0075em;--glide:cubic-bezier(.22,1,.36,1);height:100vh;height:100svh}
-.op-stage{position:fixed;inset:0 0 auto;height:100vh;height:100svh;z-index:1;container-type:inline-size;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:var(--edge) var(--gut);background:var(--ink);color:var(--page);font:500 clamp(15px,1.1333vw,22px)/1 "Switzer","Helvetica Neue",Helvetica,Arial,sans-serif}
+.opener{--gut:clamp(16px,2.9vw,50px);--edge:clamp(16px,2.5vw,43px);--fit:.4034;--lsb:.0075em;--glide:cubic-bezier(.22,1,.36,1);--peek:clamp(14px,2vw,36px);height:calc(100vh - var(--peek));height:calc(100svh - var(--peek))}
+.op-stage{position:fixed;inset:0 0 auto;height:100vh;height:100svh;z-index:1;container-type:inline-size;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:var(--edge) var(--gut) 0;background:var(--ink);color:var(--page);font:500 clamp(15px,1.1333vw,22px)/1 "Switzer","Helvetica Neue",Helvetica,Arial,sans-serif}
 .op-stage.off{visibility:hidden}
 .op-bar{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.16vw,20px);align-items:start}
 .op-col{display:flex;flex-direction:column;align-items:flex-start;gap:1.7em}
@@ -212,7 +212,11 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
 .op-name a{display:block;pointer-events:auto}
 /* Extra bold: a .03em outline in the same colour thickens Helvetica Bold. Optical spacing: each gap is set by the
    open space between the two shapes, so round against round (os) sits closer than round against straight (si, ie). */
-.op-name{-webkit-text-stroke:.03em currentColor;font-kerning:none;margin-bottom:.015em}
+.op-name{-webkit-text-stroke:.03em currentColor;font-kerning:none}
+/* The letters bleed into the white: a strip of the page (--peek) shows under the opener and covers the bottom .05em of the
+   letters, which are the same colour as the page. Without text-box the baseline sits --drop higher, so it is taken back. */
+.op-name{--drop:0em;margin-bottom:calc(var(--peek) - .05em - var(--drop))}
+@supports not (text-box:trim-both cap alphabetic){.op-name{--drop:.015em}}
 .op-name i{font-style:normal}
 .op-name i:nth-child(2){margin-left:-.0245em}
 .op-name i:nth-child(3){margin-left:-.0085em}
