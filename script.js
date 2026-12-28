@@ -1,68 +1,7 @@
-// Tabs, view switch, quotes, dialogs, play videos only while on screen.
-
-// Testimonials: placeholders. Replace with real client quotes before launch.
-const QUOTES = [
-  { text: 'Client quote goes here. <b>The line you want people to remember</b> sits in dark text, the rest stays grey.', name: 'Client Name', role: 'Founder @company', mark: 'C' },
-  { text: 'Second client quote goes here. <b>Highlight the result</b> they got from working with you.', name: 'Client Name', role: 'Head of Brand @company', mark: 'C' },
-];
+// Tabs, view switch, dialogs, play videos only while on screen.
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-// splash: kraig.design's preloader timing. Waits for fonts and the media on the first screen,
-// shows at least 900ms, gives up after 8s, eases the count toward the real progress, then fades out in 600ms.
-(() => {
-  const pl = $('[data-preloader]');
-  if (!pl) return;
-  const bar = $('.pl-bar', pl), num = $('.pl-num', pl), clip = $('.pl-video', pl);
-  const MIN = 900, MAX = 8000, FADE = 600, t0 = performance.now();
-  let target = 0, shown = 0, ready = false, leaving = false;
-  // The Oblique opening (2026-12-18) plays once before the splash lifts. It counts as done when it ends, fails,
-  // cannot start within 1.5s, under reduced motion, after MAX, or when the visitor clicks or presses a key.
-  let clipDone = !clip || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const endClip = () => { clipDone = true; };
-  if (clip && !clipDone) {
-    clip.addEventListener('ended', endClip, { once: true });
-    clip.addEventListener('error', endClip, { once: true });
-    clip.play().catch(endClip);
-    setTimeout(() => { if (clip.currentTime === 0) endClip(); }, 1500);
-    setTimeout(endClip, MAX);
-    pl.addEventListener('click', endClip);
-    addEventListener('keydown', endClip, { once: true });
-  }
-  const finish = () => { if (ready) return; ready = true; target = 1; };
-  const onScreen = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0; };
-  const loaded = el => el instanceof HTMLImageElement
-    ? (el.complete ? Promise.resolve() : new Promise(r => { el.addEventListener('load', r, { once: true }); el.addEventListener('error', r, { once: true }); }))
-    : (el.readyState >= 2 ? Promise.resolve() : new Promise(r => { el.addEventListener('loadeddata', r, { once: true }); el.addEventListener('error', r, { once: true }); }));
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    const media = $$('img, video').filter(el => !el.closest('[data-preloader], .reel') && onScreen(el));
-    const jobs = [document.fonts ? document.fonts.ready : Promise.resolve(), ...media.map(loaded)];
-    let done = 0;
-    const tick = () => { done += 1; target = Math.max(target, done / jobs.length * 0.9); };
-    jobs.forEach(j => j.then(tick, tick));
-    Promise.all(jobs).then(() => setTimeout(finish, Math.max(0, MIN - (performance.now() - t0))));
-    setTimeout(finish, MAX);
-  }));
-  const frame = () => {
-    const goal = target * 100;
-    shown = Math.min(goal, shown + Math.max(0.6, (goal - shown) * 0.12));
-    const n = Math.round(shown);
-    bar.style.transform = `scaleX(${shown / 100})`;
-    num.textContent = String(n).padStart(2, '0') + '%';
-    pl.setAttribute('aria-valuenow', n);
-    if (ready && shown >= 100 && clipDone && !leaving) {
-      leaving = true;
-      pl.classList.add('done');
-      const reel = $('.reel'); if (reel) reel.classList.add('in');
-      document.documentElement.classList.remove('is-loading');
-      setTimeout(() => pl.remove(), FADE);
-      return;
-    }
-    requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-})();
 
 // tabs
 $$('.tab').forEach(t => t.addEventListener('click', () => {
@@ -84,20 +23,6 @@ $$('.view').forEach(v => v.addEventListener('click', () => {
   closeAll(); setFrames();
 }));
 
-// quotes
-let qi = 0;
-function showQuote() {
-  const q = QUOTES[qi];
-  $('#q-text').innerHTML = '“' + q.text + '”';
-  $('#q-name').textContent = q.name;
-  $('#q-role').textContent = q.role;
-  $('#q-logo').textContent = q.mark;
-}
-$$('[data-q]').forEach(b => b.addEventListener('click', () => {
-  qi = (qi + Number(b.dataset.q) + QUOTES.length) % QUOTES.length; showQuote();
-}));
-showQuote();
-
 // dialogs
 $$('[data-open]').forEach(b => b.addEventListener('click', () => $('#' + b.dataset.open).showModal()));
 $$('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
@@ -112,12 +37,12 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
 function watchVideos() { $$('.panel.on video').forEach(v => io.observe(v)); }
 watchVideos();
 
-// hero reel (2026-12-18): plays while on screen like the tiles; a click restarts it from the Oblique opening
+// hero reel (2026-12-18): plays while on screen like the tiles; a click restarts it
 const reelVideo = $('.reel-video');
 if (reelVideo) {
   io.observe(reelVideo);
   reelVideo.closest('.reel-media').addEventListener('click', () => { reelVideo.currentTime = 0; reelVideo.play().catch(() => {}); });
-  if (!$('[data-preloader]')) $('.reel').classList.add('in');
+  $('.reel').classList.add('in');
 }
 
 // Open a project in place, as on kraig.design. In columns view a tile with a gallery is a button:
