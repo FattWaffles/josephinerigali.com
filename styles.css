@@ -236,8 +236,6 @@ html.is-loading{overflow:hidden}
 .op-cta:hover>span>span{transform:translateY(-100%)}
 .op-name{position:relative;z-index:1;font-weight:500;font-size:calc(100cqw*var(--fit));line-height:.72;text-box:trim-both cap alphabetic;margin-left:calc(var(--lsb)*-1);white-space:nowrap;user-select:none;pointer-events:none;will-change:transform,filter}
 .op-name>span{display:inline-block}
-.op-trail{position:absolute;inset:0;z-index:2;pointer-events:none;perspective:1200px}
-.op-trail img{position:absolute;left:0;top:0;width:clamp(160px,15vw,240px);aspect-ratio:4/5;object-fit:cover}
 /* arrives once the splash lifts */
 .is-loading .op-bar>*,.is-loading .op-name>span{opacity:0}
 html:not(.is-loading) .op-bar>*{animation:op-in .6s ease-out both}
