@@ -170,6 +170,37 @@ setFrames();
   update();
 })();
 
+// The "o" in "Josie" blinks (2026-12-28), after Josie's eye animation: the lid drops from the top, its edge going
+// from arched to flat to sagging, shuts for an instant and opens more slowly. Now and then it blinks twice.
+// Off under reduced motion, and while the opener or the browser tab is out of sight.
+(() => {
+  const o = $('.op-name i:nth-child(2)'), stage = $('.op-stage');
+  if (!o || !o.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // What shows of the letter: everything below the lid. y is the lid's middle and bow how far its ends hang below
+  // that (above it when negative), both in em from the top of the letter's box. The letter runs from .17 to
+  // .66, where the white page covers it; at .9 the eye is shut.
+  const N = 24;
+  const lid = (y, bow) => {
+    const edge = Array.from({ length: N + 1 }, (_, i) => {
+      const x = i / N;
+      return `${(x * 100).toFixed(2)}% ${(y + bow * (2 * x - 1) ** 2).toFixed(4)}em`;
+    });
+    return `polygon(${edge.join(',')},100% 1.2em,0% 1.2em)`;
+  };
+  const frames = [ // ms, lid, bow
+    [0, .1, .04], [100, .26, .13], [170, .42, -.02], [250, .9, -.16], [300, .9, -.16],
+    [390, .53, -.13], [500, .41, 0], [620, .25, .13], [740, .1, .04],
+  ];
+  const ms = frames[frames.length - 1][0];
+  const keys = frames.map(([t, y, bow]) => ({ offset: t / ms, clipPath: lid(y, bow) }));
+  const blink = () => {
+    if (!document.hidden && !stage.classList.contains('off'))
+      o.animate(keys, { duration: ms, iterations: Math.random() < .25 ? 2 : 1 });
+    setTimeout(blink, 3000 + Math.random() * 3500);
+  };
+  setTimeout(blink, 2000); // once the name has risen into place
+})();
+
 // Link underline (2026-12-27): remember which side the pointer came in or went out by; styles.css draws the line.
 $$('.op-col a, .op-col button, .content-foot a').forEach(el => {
   const side = e => {
