@@ -170,29 +170,35 @@ setFrames();
   update();
 })();
 
-// The "o" in "Josie" blinks (2026-12-28), after Josie's eye animation: the lid drops from the top, its edge going
-// from arched to flat to sagging, shuts for an instant and opens more slowly. Now and then it blinks twice.
-// Off under reduced motion, and while the opener or the browser tab is out of sight.
+// The "o" in "Josie" is an eye (2026-12-28), after Josie's eye animation. At rest it is the round letter with a hard corner
+// at each side, where an upper and a lower curve meet; the hole is the pupil. When it blinks only the upper lid moves: it
+// drops onto the lower one, which stays still, and opens more slowly. Now and then it blinks twice.
+// No blinking under reduced motion, or while the opener or the browser tab is out of sight.
 (() => {
   const o = $('.op-name i:nth-child(2)'), stage = $('.op-stage');
-  if (!o || !o.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // What shows of the letter: everything below the lid. y is the lid's middle and bow how far its ends hang below
-  // that (above it when negative), both in em from the top of the letter's box. The letter runs from .17 to
-  // .66, where the white page covers it; at .9 the eye is shut.
-  const N = 24;
-  const lid = (y, bow) => {
-    const edge = Array.from({ length: N + 1 }, (_, i) => {
-      const x = i / N;
-      return `${(x * 100).toFixed(2)}% ${(y + bow * (2 * x - 1) ** 2).toFixed(4)}em`;
-    });
-    return `polygon(${edge.join(',')},100% 1.2em,0% 1.2em)`;
-  };
-  const frames = [ // ms, lid, bow
-    [0, .1, .04], [100, .26, .13], [170, .42, -.02], [250, .9, -.16], [300, .9, -.16],
-    [390, .53, -.13], [500, .41, 0], [620, .25, .13], [740, .1, .04],
+  if (!o) return;
+  // What shows of the letter: the space between the lids. The corners sit at MID, the letter's widest point, INSET % in
+  // from each side of its box. up is how far the upper lid's middle stands above the corners (negative once it sags below
+  // them). Each lid is a slice of an oval: arc is how much of it, near 0 a shallow bow with sharp corners, 1 a full half
+  // with none. Heights are in em from the top of the letter's box, where the letter runs from .17 to .71 and the white
+  // page covers it from .66.
+  const N = 40, MID = .455, INSET = 3.2, LOW = .262, LOW_ARC = .93;
+  const lid = (h, arc) => Array.from({ length: N + 1 }, (_, i) => {
+    const u = -Math.cos(Math.PI * i / N); // -1 to 1, closer together near the corners
+    const end = Math.sqrt(1 - arc * arc), bow = (Math.sqrt(1 - (arc * u) ** 2) - end) / (1 - end);
+    return `${(50 + u * (50 - INSET)).toFixed(2)}% ${(MID - h * bow).toFixed(4)}em`;
+  });
+  const eye = (up, arc) => `polygon(${[...lid(up, arc), ...lid(-LOW, LOW_ARC).reverse()].join(',')})`;
+  const open = eye(.288, .74);
+  o.style.clipPath = open;
+  if (!o.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const shut = eye(-.232, .92);
+  const frames = [ // ms, shape
+    [0, open], [100, eye(.17, .6)], [170, eye(.02, .5)], [240, shut], [300, shut],
+    [400, eye(-.06, .5)], [520, eye(.09, .5)], [680, eye(.23, .65)], [840, open],
   ];
   const ms = frames[frames.length - 1][0];
-  const keys = frames.map(([t, y, bow]) => ({ offset: t / ms, clipPath: lid(y, bow) }));
+  const keys = frames.map(([t, clipPath]) => ({ offset: t / ms, clipPath }));
   const blink = () => {
     if (!document.hidden && !stage.classList.contains('off'))
       o.animate(keys, { duration: ms, iterations: Math.random() < .25 ? 2 : 1 });
